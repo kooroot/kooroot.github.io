@@ -149,8 +149,9 @@ const experience = [
   },
 ];
 
+
 const education = [
-  { title: 'Blockchain', school: 'Korea University', degree: 'Master of Science in Finance Security', period: '2022 – 2025', location: 'Seoul, Korea' },
+  { title: 'Blockchain', school: 'Korea University', degree: "Master of Science in Finance Security", period: '2022 - 2025', location: 'Seoul, Korea' },
   { title: 'Camp Mamo', school: 'Celestia', degree: 'Celestia Builder Bootcamp', period: '2025', location: 'Online' },
   { title: 'Blockchain Security', school: 'Dreamplus & Theori', degree: 'Dreamplus Academy', period: '2023', location: 'Seoul, Korea' },
   { title: 'Blockchain Field', school: 'Korea Information Security Industry Association (KISIA)', degree: 'Fusion Security Personnel Training', period: '2022', location: 'Seoul, Korea' },
@@ -174,13 +175,13 @@ const aboutProjects = [
 ];
 ---
 
-<BaseLayout title="About" description="Minjae (MJ) Koo — AI, AppSec and backend engineer in Brisbane.">
+<BaseLayout title="About" description="Blockchain Researcher & Engineer">
   <!-- Banner -->
   <section class="relative py-20 md:py-28 overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-b from-secondary/50 to-transparent" />
     <div class="max-w-6xl mx-auto px-6 relative z-10">
-      <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">About</h1>
-      <p class="text-text-secondary text-lg">Minjae (MJ) Koo — AI, AppSec and backend engineer in Brisbane.</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">About Me</h1>
+      <p class="text-text-secondary text-lg">Blockchain Researcher & Engineer</p>
     </div>
   </section>
 
@@ -192,33 +193,36 @@ const aboutProjects = [
         <!-- Profile Image -->
         <div class="flex-shrink-0 w-full md:w-72">
           <div class="relative rounded-xl overflow-hidden group">
-            <img src="/images/kooroot.jpg" alt="Portrait of Minjae Koo" class="w-full aspect-square object-cover" />
+            <img src="/images/kooroot.jpg" alt="kooroot profile" class="w-full aspect-square object-cover" />
+            <div class="absolute inset-0 bg-accent/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <p class="text-white font-semibold">Blockchain Engineer</p>
+            </div>
           </div>
         </div>
 
         <!-- Profile Info -->
         <div class="flex-1">
-          <h2 class="text-2xl font-bold text-text-primary mb-4">Minjae (MJ) Koo</h2>
+          <h2 class="text-2xl font-bold text-text-primary mb-4">About Me</h2>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">AI</span>
-            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">AppSec</span>
-            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">Backend</span>
-            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">Web3</span>
+            <span class="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium">Blockchain Engineer</span>
+            <span class="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium">Researcher</span>
+            <span class="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium">Node Validator</span>
           </div>
-          <p class="text-text-secondary leading-relaxed mb-6 max-w-xl">
-            AI, AppSec and backend engineer in Brisbane. I build agent systems, and I run AI-assisted security testing that I validate myself, inside authorised scope.
+          <p class="text-text-secondary leading-relaxed mb-6">
+            Blockchain engineer, five years across Ethereum L2, smart contract security, and node infrastructure. Based in Brisbane. Most of my recent work is on AI agent systems.
+            I review smart contracts, run on-chain analytics with Dune, and write install scripts for validator nodes.
             M.S. in Finance Security from Korea University.
           </p>
           <div class="grid grid-cols-3 gap-4">
-            <div class="text-center">
+            <div class="text-center p-3 bg-card border border-border rounded-xl">
               <div class="text-xl font-bold text-accent">{projectCount}</div>
               <div class="text-xs text-text-muted">Projects</div>
             </div>
-            <div class="text-center">
+            <div class="text-center p-3 bg-card border border-border rounded-xl">
               <div class="text-xl font-bold text-accent">{CERTIFICATIONS.length}</div>
               <div class="text-xs text-text-muted">Certifications</div>
             </div>
-            <div class="text-center">
+            <div class="text-center p-3 bg-card border border-border rounded-xl">
               <div class="text-xl font-bold text-accent">{AWARDS.length}</div>
               <div class="text-xs text-text-muted">Awards</div>
             </div>
@@ -280,7 +284,7 @@ const aboutProjects = [
       <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">Experience</h2>
       <div class="space-y-6">
         {experience.map((exp) => (
-          <div class="border border-border rounded-xl p-5 hover:border-accent/50 transition-colors">
+          <div class="border-l-2 border-accent pl-6 py-2 hover:bg-secondary/50 rounded-r-lg transition-colors">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-lg font-semibold text-text-primary">{exp.title}</h3>
@@ -293,7 +297,7 @@ const aboutProjects = [
             </div>
             <ul class="space-y-1.5 mb-4">
               {exp.achievements.map((a) => (
-                <li class="text-sm text-text-secondary flex items-start gap-2 max-w-xl">
+                <li class="text-sm text-text-secondary flex items-start gap-2">
                   <span class="text-accent mt-1 flex-shrink-0">&#10003;</span>
                   {a}
                 </li>
@@ -337,7 +341,7 @@ const aboutProjects = [
       <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">Education</h2>
       <div class="space-y-4">
         {education.map((edu) => (
-          <div class="border border-border rounded-xl p-5 hover:border-accent/50 transition-colors">
+          <div class="border-l-2 border-accent pl-6 py-3 hover:bg-secondary/50 rounded-r-lg transition-colors">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-1">
               <div>
                 <h3 class="text-base font-semibold text-accent">{edu.title}</h3>
@@ -353,7 +357,6 @@ const aboutProjects = [
         ))}
       </div>
     </section>
-
 
     <!-- Publications -->
     <section class="fade-in-up">
@@ -405,6 +408,9 @@ const aboutProjects = [
     <!-- Contact Section -->
     <section class="fade-in-up">
       <div class="text-center">
+        <a href="/resume" class="inline-flex items-center justify-center px-5 py-2.5 mb-6 bg-accent-strong text-white rounded-lg text-sm font-medium hover:bg-[#1d4ed8] transition-colors">
+          Resume
+        </a>
         <div class="flex justify-center gap-4">
           <a href="https://github.com/kooroot" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 bg-card border border-border rounded-xl hover:border-accent/50 hover:text-accent transition-all text-text-muted [&_svg]:h-5 [&_svg]:w-5">
             <span set:html={icons.github} />
