@@ -6,20 +6,21 @@
 ## Register
 
 **Brand.** This is a personal portfolio: the design *is* the product. Every route
-(`/`, `/about`, `/projects`, `/writing`, `/devrel`) is a persuasion surface, not a tool
+(`/`, `/about`, `/projects`, `/writing`, `/resume`, `/devrel`) is a persuasion surface, not a tool
 someone operates. There is no app shell, no auth, no dashboard.
 
 ## What this is
 
-A statically built portfolio and technical-writing archive for a Korean blockchain
-engineer and researcher. Astro 5 + Tailwind, content-collection driven, deployed to
-GitHub Pages at `kooroot.dev`. Projects, writing, and role-specific views all read from
-the same validated collections — nothing on a page is hand-maintained HTML.
+A statically built portfolio and technical-writing archive for Minjae (MJ) Koo,
+an AI, AppSec and backend engineer in Brisbane. Astro 5 + Tailwind, content-collection
+driven, deployed to GitHub Pages at `kooroot.dev`. Projects, writing, and role-specific
+views all read from the same validated collections — nothing on a page is hand-maintained HTML.
 
 ## Who it is for
 
-1. **Hiring managers and founders in crypto**, arriving from an application or a DM,
-   scanning for whether the claims survive a click. They read fast and leave faster.
+1. **Hiring managers and recruiters in Brisbane and Australia**, arriving from an
+   application or a DM, scanning for AI/LLM, AppSec, backend, or web3 work. They
+   need the name, the city, and four flagship projects in about thirty seconds.
 2. **Recruiters for a specific role.** `/devrel` exists for this: a targeted deep link
    that reframes the same body of work for a Developer Relations reader. It is
    deliberately absent from the nav.
@@ -30,8 +31,8 @@ whether this person actually did the work.*
 
 ## Purpose
 
-Convert scattered evidence — 26 repos, published protocol documentation, a developer
-community, a live paid product — into something a reader trusts. The site's whole
+Convert scattered evidence — public repositories, published protocol documentation, a developer
+community, and shipped projects — into something a reader trusts. The site's whole
 argument is **verifiability**: derived counts instead of asserted ones, links out to the
 actual publication, plain statements of what is *not* proven. Any design move that makes
 a claim feel inflated works against the product.

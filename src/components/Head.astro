@@ -7,7 +7,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = SITE.description, image = '/images/banner.jpg' } = Astro.props;
+const { title, description = SITE.description, image = '/images/og-default.jpg' } = Astro.props;
 const pageTitle = title ? `${title} — ${SITE.shortTitle}` : SITE.title;
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 ---
@@ -25,6 +25,27 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+<!-- JSON-LD Person -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Minjae Koo",
+  "alternateName": ["kooroot", "MJ Koo"],
+  "url": SITE.url,
+  "email": SITE.email,
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Brisbane",
+    "addressRegion": "QLD",
+    "addressCountry": "AU"
+  },
+  "sameAs": [
+    "https://github.com/kooroot",
+    "https://www.linkedin.com/in/kooroot",
+    "https://x.com/k00r00t"
+  ]
+})} />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
