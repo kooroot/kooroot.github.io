@@ -1,6 +1,6 @@
 ---
-title: "Audit Pattern Recognition: Recurring Bug Classes Across 25+ DEX and Lending Forks"
-description: "What auditing 13 DEX and 12 lending implementations of the same primitives teaches you — the swap-path and liquidation bug classes that keep reappearing across forks."
+title: "Audit Pattern Recognition: Recurring Bug Classes in DEX and Lending Forks"
+description: "What reviewing a study corpus of DEX and lending forks teaches you — the swap-path and liquidation bug classes that keep reappearing."
 date: 2026-06-16
 tags: ["Security", "Audit", "DeFi", "Solidity"]
 draft: true
