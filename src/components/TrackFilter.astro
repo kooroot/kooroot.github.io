@@ -48,7 +48,7 @@ const { active = null, interactive = true } = Astro.props;
       var params = new URLSearchParams(window.location.search);
       var track = params.get('track') || '';
       var allowed = { ai: 1, appsec: 1, web3: 1, backend: 1 };
-      if (track && !allowed[track]) track = '';
+      if (track && allowed[track] !== 1) track = '';
 
       document.querySelectorAll('[data-track-filter] a').forEach(function (link) {
         var value = link.getAttribute('data-track-value') || '';
