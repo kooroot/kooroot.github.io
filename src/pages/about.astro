@@ -23,7 +23,7 @@ const skills = {
       name: 'Node Operation & Validation',
       level: 'Expert',
       width: 85,
-      evidence: 'Node Executor install scripts across eight networks',
+      evidence: 'Install scripts for validator and executor nodes across eight testnet networks',
     },
     {
       name: 'DApp & DeFi Development',
@@ -41,7 +41,7 @@ const skills = {
       name: 'Smart Contract Auditing',
       level: 'Intermediate',
       width: 55,
-      evidence: 'Solidity and Anchor audits, EthCon Korea 2024 CTF track',
+      evidence: 'Solidity and Anchor reviews, EthCon Korea 2024 CTF track, ARTEX operate-and-validate',
     },
   ],
   languages: [
@@ -55,7 +55,7 @@ const skills = {
       name: 'TypeScript / JavaScript',
       level: 'Advanced',
       width: 80,
-      evidence: 'Engram on npm, 259 tests; Mapae end to end',
+      evidence: 'Engram on npm; Holdco and Mapae end to end',
     },
     {
       name: 'Rust',
@@ -73,7 +73,7 @@ const skills = {
       name: 'Go',
       level: 'Intermediate',
       width: 50,
-      evidence: 'Node operator tooling and deployment automation',
+      evidence: 'Node operator install scripts and deployment automation',
     },
   ],
 };
@@ -92,45 +92,65 @@ const levelColors: Record<string, string> = {
 const experience = [
   {
     title: 'Blockchain Researcher & Engineer',
-    company: 'Graylab',
-    period: '2025 - 2025',
+    company: 'PKSecurity',
+    period: 'Feb 2026 – Present',
     location: 'Seoul, Korea',
     achievements: [
-      'Researched blockchain protocols and consensus mechanisms across Ethereum, Solana, and Cosmos ecosystems',
-      'Architected a non-custodial multi-chain wallet with secure key management and optimized asset handling',
-      'Audited Solidity and Anchor smart contracts, identifying and resolving critical vulnerabilities',
-      'Designed and implemented DeFi protocol mechanisms with a focus on secure smart contract architecture',
+      'Conduct blockchain research and smart contract security review. Engagement details are confidential.',
     ],
-    tech: ['Blockchain', 'Wallet', 'Typescript', 'Rust'],
+    tech: ['Blockchain', 'Security'],
+  },
+  {
+    title: 'Independent engineer',
+    company: 'Independent (concurrent with employment)',
+    period: '2025 – Present',
+    location: 'Seoul, Korea; Brisbane, QLD',
+    achievements: [
+      'Operate the open-source ARTEX platform and personally validate its output — diagnosis, proof-of-concepts and remediation notes — inside authorised scope. Six findings validated so far; none reported or disclosed yet.',
+      'Design and build Holdco, a self-improving agent system with dual-control agents, isolated worktrees, independent verification, and a deterministic LLM-free kernel.',
+      'Build Mapae, agentic payment infrastructure whose spend limits are enforced by onchain ERC-7710 caveats.',
+    ],
+    tech: ['TypeScript', 'Rust', 'AI', 'Security'],
+  },
+  {
+    title: 'Blockchain Researcher & Engineer',
+    company: 'Graylab',
+    period: 'Apr 2025 – Dec 2025',
+    location: 'Seoul, Korea',
+    achievements: [
+      'Reviewed the security of Solidity and Anchor smart contracts, identifying vulnerabilities and improving execution efficiency.',
+      'Designed a non-custodial multi-chain wallet architecture across EVM and Solana.',
+      'Worked on DeFi mechanism design and secure contract implementation.',
+    ],
+    tech: ['Blockchain', 'Wallet', 'TypeScript', 'Rust'],
   },
   {
     title: 'Blockchain Researcher & Engineer',
     company: 'Onther',
-    period: '2023 - 2025',
+    period: 'Sep 2023 – Aug 2024; rehired Mar 2025',
     location: 'Seoul, Korea',
     achievements: [
-      'Researched Ethereum Layer 2 scaling solutions and rollup optimization strategies',
-      'Conducted cost-optimization research for efficient L2 operations and resource allocation',
-      'Built Dune Analytics dashboards for on-chain token health monitoring and protocol analytics',
-      'Developed and maintained blockchain node infrastructure and deployment tooling',
+      'Used 11 months of on-chain data to show that the Titan optimistic rollup was running at a net loss of roughly 5 ETH, then analysed how far submission intervals could widen before security assumptions degrade. The change went into production and cut operating costs.',
+      'Built Dune Analytics dashboards for on-chain token health and protocol analytics.',
+      'Developed and maintained blockchain node infrastructure and deployment tooling.',
     ],
     tech: ['Ethereum', 'Layer 2', 'Python', 'Solidity'],
   },
   {
     title: 'Security Researcher & Engineer / Mobile Developer',
     company: 'JNH Security',
-    period: '2021 - 2022',
+    period: 'Apr 2021 – May 2022',
     location: 'Seoul, Korea',
     achievements: [
-      'Developed a mobile software-defined perimeter (SDP) for secure network access',
-      'Built a DMZ environment for cybersecurity training and penetration testing',
+      'Developed a mobile software-defined perimeter (SDP) controlling access to Republic of Korea military security networks.',
+      'Designed DMZ architecture for national-level cybersecurity training environments.',
     ],
     tech: ['Cyber Security', 'Information Security', 'Python', 'Kotlin'],
   },
 ];
 
 const education = [
-  { title: 'Blockchain', school: 'Korea University', degree: "Master's Degree of Science in Finance Security", period: '2022 - 2025', location: 'Seoul, Korea' },
+  { title: 'Blockchain', school: 'Korea University', degree: 'Master of Science in Finance Security', period: '2022 – 2025', location: 'Seoul, Korea' },
   { title: 'Camp Mamo', school: 'Celestia', degree: 'Celestia Builder Bootcamp', period: '2025', location: 'Online' },
   { title: 'Blockchain Security', school: 'Dreamplus & Theori', degree: 'Dreamplus Academy', period: '2023', location: 'Seoul, Korea' },
   { title: 'Blockchain Field', school: 'Korea Information Security Industry Association (KISIA)', degree: 'Fusion Security Personnel Training', period: '2022', location: 'Seoul, Korea' },
@@ -147,20 +167,20 @@ const projectCount = allProjects.filter((p) => p.data.show_tile).length;
 const awards = AWARDS;
 
 const aboutProjects = [
-  { title: 'DeFi & Prediction Markets', description: 'On-chain prediction markets, DEX clones, DeFi trading bots, and automated vault systems.', tech: ['Solidity', 'React', 'TypeScript'] },
-  { title: 'Node Infrastructure', description: 'Automated deployment scripts for 8+ blockchain validator and compute nodes.', tech: ['Shell', 'Docker', 'Go', 'Rust'] },
-  { title: 'On-chain Analytics', description: 'Dune dashboards, rollup data collection, and ML-based esports prediction pipelines.', tech: ['SQL', 'Python', 'Dune'] },
-  { title: 'Smart Contract Security', description: 'Audited 25+ DeFi contracts and built a static analysis tool with FastText similarity.', tech: ['Solidity', 'Foundry', 'Python'] },
+  { title: 'Agent systems', description: 'Holdco, Nerve, and Engram — agent orchestration, OS-level sandboxing, and persistent memory for coding agents.', tech: ['TypeScript', 'Rust', 'MCP'] },
+  { title: 'Application security', description: 'Operate and validate ARTEX inside authorised scope, plus Dream Analyzer and two public DeFi exploit reproductions (Harvest Finance, Rari Capital).', tech: ['Security', 'Foundry', 'Python'] },
+  { title: 'On-chain payments and analytics', description: 'Mapae agentic payments on GIWA, and Dune dashboards with rollup data collection.', tech: ['TypeScript', 'Solidity', 'Dune'] },
+  { title: 'Node install scripts', description: 'One-command install scripts for validator and executor nodes across eight testnet networks.', tech: ['Shell', 'Docker'] },
 ];
 ---
 
-<BaseLayout title="About" description="Blockchain Researcher & Engineer">
+<BaseLayout title="About" description="Minjae (MJ) Koo — AI, AppSec and backend engineer in Brisbane.">
   <!-- Banner -->
   <section class="relative py-20 md:py-28 overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-b from-secondary/50 to-transparent" />
     <div class="max-w-6xl mx-auto px-6 relative z-10">
-      <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">About Me</h1>
-      <p class="text-text-secondary text-lg">Blockchain Researcher & Engineer</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">About</h1>
+      <p class="text-text-secondary text-lg">Minjae (MJ) Koo — AI, AppSec and backend engineer in Brisbane.</p>
     </div>
   </section>
 
@@ -172,24 +192,21 @@ const aboutProjects = [
         <!-- Profile Image -->
         <div class="flex-shrink-0 w-full md:w-72">
           <div class="relative rounded-xl overflow-hidden group">
-            <img src="/images/kooroot.jpg" alt="kooroot profile" class="w-full aspect-square object-cover" />
-            <div class="absolute inset-0 bg-accent/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <p class="text-white font-semibold">Blockchain Engineer</p>
-            </div>
+            <img src="/images/kooroot.jpg" alt="Portrait of Minjae Koo" class="w-full aspect-square object-cover" />
           </div>
         </div>
 
         <!-- Profile Info -->
         <div class="flex-1">
-          <h2 class="text-2xl font-bold text-text-primary mb-4">About Me</h2>
+          <h2 class="text-2xl font-bold text-text-primary mb-4">Minjae (MJ) Koo</h2>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium">Blockchain Engineer</span>
-            <span class="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium">Researcher</span>
-            <span class="px-3 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium">Node Validator</span>
+            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">AI</span>
+            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">AppSec</span>
+            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">Backend</span>
+            <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">Web3</span>
           </div>
           <p class="text-text-secondary leading-relaxed mb-6">
-            Blockchain engineer, five years across Ethereum L2, smart contract security, and node infrastructure. Most of my recent work is on AI agent systems.
-            I audit smart contracts, run on-chain analytics with Dune, and operate validator nodes across multiple networks.
+            AI, AppSec and backend engineer in Brisbane. I build agent systems, and I run AI-assisted security testing that I validate myself, inside authorised scope.
             M.S. in Finance Security from Korea University.
           </p>
           <div class="grid grid-cols-3 gap-4">
@@ -335,6 +352,22 @@ const aboutProjects = [
           </div>
         ))}
       </div>
+    </section>
+
+
+    <!-- Publications -->
+    <section class="fade-in-up">
+      <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">Publications</h2>
+      <ul class="space-y-3 text-sm text-text-secondary">
+        <li>
+          <span class="text-text-primary font-medium">Analysis of Rollup Optimization Strategies for Reducing Operational Costs in Optimistic Rollup-Based Layer 2 Networks</span>
+          <span class="text-text-muted"> — Korea Institute of Information Security &amp; Cryptology (KIISC), Dec 2024.</span>
+        </li>
+        <li>
+          <span class="text-text-primary font-medium">Digital Forensics: Analysing Windows User Activity Traces</span>
+          <span class="text-text-muted"> — book, 2019.</span>
+        </li>
+      </ul>
     </section>
 
     <!-- Certifications & Awards Section -->
