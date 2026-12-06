@@ -116,7 +116,7 @@
   }
 
   .prose a {
-    @apply text-accent hover:underline;
+    @apply text-accent underline underline-offset-2;
   }
 
   .prose code {
