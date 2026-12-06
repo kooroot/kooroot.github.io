@@ -205,20 +205,20 @@ const aboutProjects = [
             <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">Backend</span>
             <span class="px-3 py-1.5 text-accent border border-accent/30 rounded-full text-sm font-medium">Web3</span>
           </div>
-          <p class="text-text-secondary leading-relaxed mb-6">
+          <p class="text-text-secondary leading-relaxed mb-6 max-w-xl">
             AI, AppSec and backend engineer in Brisbane. I build agent systems, and I run AI-assisted security testing that I validate myself, inside authorised scope.
             M.S. in Finance Security from Korea University.
           </p>
           <div class="grid grid-cols-3 gap-4">
-            <div class="text-center p-3 bg-card border border-border rounded-xl">
+            <div class="text-center">
               <div class="text-xl font-bold text-accent">{projectCount}</div>
               <div class="text-xs text-text-muted">Projects</div>
             </div>
-            <div class="text-center p-3 bg-card border border-border rounded-xl">
+            <div class="text-center">
               <div class="text-xl font-bold text-accent">{CERTIFICATIONS.length}</div>
               <div class="text-xs text-text-muted">Certifications</div>
             </div>
-            <div class="text-center p-3 bg-card border border-border rounded-xl">
+            <div class="text-center">
               <div class="text-xl font-bold text-accent">{AWARDS.length}</div>
               <div class="text-xs text-text-muted">Awards</div>
             </div>
@@ -280,7 +280,7 @@ const aboutProjects = [
       <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">Experience</h2>
       <div class="space-y-6">
         {experience.map((exp) => (
-          <div class="border-l-2 border-accent pl-6 py-2 hover:bg-secondary/50 rounded-r-lg transition-colors">
+          <div class="border border-border rounded-xl p-5 hover:border-accent/50 transition-colors">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-lg font-semibold text-text-primary">{exp.title}</h3>
@@ -293,7 +293,7 @@ const aboutProjects = [
             </div>
             <ul class="space-y-1.5 mb-4">
               {exp.achievements.map((a) => (
-                <li class="text-sm text-text-secondary flex items-start gap-2">
+                <li class="text-sm text-text-secondary flex items-start gap-2 max-w-xl">
                   <span class="text-accent mt-1 flex-shrink-0">&#10003;</span>
                   {a}
                 </li>
@@ -337,7 +337,7 @@ const aboutProjects = [
       <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">Education</h2>
       <div class="space-y-4">
         {education.map((edu) => (
-          <div class="border-l-2 border-accent pl-6 py-3 hover:bg-secondary/50 rounded-r-lg transition-colors">
+          <div class="border border-border rounded-xl p-5 hover:border-accent/50 transition-colors">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-1">
               <div>
                 <h3 class="text-base font-semibold text-accent">{edu.title}</h3>

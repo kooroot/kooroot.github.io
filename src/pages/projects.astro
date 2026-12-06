@@ -33,9 +33,9 @@ const active = isTrack(requested) ? requested : null;
   </section>
 
   <section class="max-w-6xl mx-auto px-6 pb-20">
-    <div data-featured-section class="mb-16 fade-in-up">
+    <div data-featured-section class="mb-16">
       <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">Featured</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {featured.map((project) => (
           <div
             data-track-item
@@ -58,9 +58,9 @@ const active = isTrack(requested) ? requested : null;
       </div>
     </div>
 
-    <div data-more-section class="mb-16 fade-in-up">
+    <div data-more-section class="mb-16">
       <h2 class="text-2xl font-bold text-text-primary mb-8 pb-4 border-b border-border">More</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {more.map((project) => (
           <div
             data-track-item
