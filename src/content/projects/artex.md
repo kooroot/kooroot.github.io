@@ -1,5 +1,5 @@
 ---
-title: ARTEX
+title: ARTEX-assisted vulnerability assessment
 description: I operate the open-source ARTEX platform and personally validate its output — diagnosis, proof-of-concepts and remediation notes. Six findings validated so far; none reported or disclosed yet.
 image: /images/security-lock.jpg
 category: AI Engineering
@@ -10,7 +10,6 @@ featuredOrder: 1
 visibility: public
 caseStudy: true
 tech_stack: ["ARTEX", "AI-assisted testing", "AppSec"]
-github: https://github.com/baarai/artex
 date: 2026-12-02
 ---
 
