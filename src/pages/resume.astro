@@ -5,26 +5,21 @@ import { SITE, SOCIALS } from '../consts';
 const links = SOCIALS.filter((s) => s.name !== 'Linktree');
 ---
 
-<BaseLayout
-  title="Resume"
-  description="Minjae (MJ) Koo — AI, AppSec and backend engineer, Brisbane. Download the resume PDF."
->
+<BaseLayout title="Resume" description="Resume — kooroot">
   <section class="relative py-20 md:py-28 overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-b from-secondary/50 to-transparent" />
     <div class="max-w-3xl mx-auto px-6 relative z-10">
       <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">Resume</h1>
-      <p class="text-text-secondary text-lg max-w-2xl">
-        Minjae (MJ) Koo — AI, AppSec and backend engineer, Brisbane.
-      </p>
+      <p class="text-text-secondary text-lg">Blockchain Researcher & Engineer</p>
     </div>
   </section>
 
   <section class="max-w-3xl mx-auto px-6 pb-20">
-    <div class="bg-card border border-border rounded-2xl p-8 md:p-10">
+    <div class="bg-secondary border border-border rounded-2xl p-8 md:p-10">
       <a
         href={SITE.resumePdf}
-        download="Minjae_Koo_Resume.pdf"
-        class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-strong text-white rounded-lg font-medium hover:bg-[#1d4ed8] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        download="kooroot-resume.pdf"
+        class="inline-flex items-center justify-center px-6 py-3 bg-accent-strong text-white rounded-lg font-medium hover:bg-[#1d4ed8] transition-colors"
       >
         Download resume
       </a>
@@ -33,7 +28,7 @@ const links = SOCIALS.filter((s) => s.name !== 'Linktree');
       </p>
       <a
         href={`mailto:${SITE.email}`}
-        class="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border text-text-primary rounded-lg font-medium hover:border-accent/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="inline-flex items-center px-6 py-3 bg-card border border-border text-text-primary rounded-lg font-medium hover:border-accent/50 transition-colors"
       >
         {SITE.email}
       </a>
@@ -44,7 +39,7 @@ const links = SOCIALS.filter((s) => s.name !== 'Linktree');
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-text-muted hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
+              class="text-text-muted hover:text-accent transition-colors"
             >
               {social.name}
             </a>
@@ -56,7 +51,7 @@ const links = SOCIALS.filter((s) => s.name !== 'Linktree');
     <div class="mt-8 border border-border rounded-2xl overflow-hidden bg-card hidden md:block">
       <iframe
         src={SITE.resumePdf}
-        title="Preview of Minjae Koo resume"
+        title="Preview of kooroot resume"
         class="w-full h-[80vh] bg-card"
       />
     </div>
