@@ -1,6 +1,7 @@
 ---
 import Stats from './Stats.astro';
 import { icons } from './icons/index';
+import { SITE } from '../consts';
 ---
 
 <section class="relative min-h-[90vh] flex items-center overflow-hidden">
@@ -11,52 +12,32 @@ import { icons } from './icons/index';
 
   <div class="max-w-6xl mx-auto px-6 py-20 relative z-10 w-full">
     <div class="max-w-2xl">
-      <!-- Title with typing animation -->
-      <h1 class="text-4xl md:text-6xl font-bold text-text-primary mb-6">
-        <span id="typing-text" class="typing-cursor"></span>
+      <h1 class="text-4xl md:text-6xl font-bold text-text-primary mb-6 text-balance">
+        Minjae (MJ) Koo
       </h1>
 
-      <!-- Subtitle -->
-      <!--
-        text-balance evens the line lengths so the last line never orphans a
-        single word, and the nowrap span keeps "node infrastructure" from
-        splitting across a break. Only the first and last emphasis are bold:
-        three bolded fragments mid-sentence chopped the paragraph into blobs
-        and buried the one part that changes.
-      -->
       <p class="text-text-secondary text-lg md:text-xl leading-relaxed mb-4 text-balance">
-        Blockchain engineer, <strong class="text-text-primary">5 years</strong>.
-        Ethereum L2, smart contract security, and
-        <span class="whitespace-nowrap">node infrastructure</span>.
-        I move early on new protocol surfaces and
-        <strong class="text-text-primary">take them to production</strong>.
-        Mostly AI right now, still shipping blockchain.
+        AI, AppSec and backend engineer in <strong class="text-text-primary">Brisbane</strong>.
+        I build agent systems, and I run AI-assisted security testing that I validate myself, inside authorised scope.
       </p>
 
-      <!-- Status Badge -->
       <div class="flex items-center gap-3 mb-8 text-sm text-text-muted font-mono">
         <span class="flex items-center gap-2">
-          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse" aria-hidden="true"></span>
-          NODE_STATUS: OPERATIONAL
+          <span class="w-2 h-2 bg-green-500 rounded-full" aria-hidden="true"></span>
+          {SITE.location}
         </span>
-        <!-- Decorative separator: 1.31:1 by design, and it carries no meaning a
-             screen reader should announce. -->
-        <span class="text-border" aria-hidden="true">|</span>
-        <span>UPTIME: 99.9%</span>
       </div>
 
-      <!-- CTA Buttons -->
       <div class="flex flex-wrap gap-4 mb-12">
-        <a href="/projects" class="px-6 py-3 bg-accent-strong text-white rounded-lg font-medium hover:bg-[#1d4ed8] transition-colors flex items-center gap-2">
-          View Projects
+        <a href={SITE.resumeHref} class="px-6 py-3 bg-accent-strong text-white rounded-lg font-medium hover:bg-[#1d4ed8] transition-colors flex items-center gap-2">
+          Download resume
           <span set:html={icons.arrow} />
         </a>
-        <a href="/about" class="px-6 py-3 bg-card border border-border text-text-primary rounded-lg font-medium hover:border-accent/50 transition-colors">
-          About Me
+        <a href="/projects" class="px-6 py-3 bg-card border border-border text-text-primary rounded-lg font-medium hover:border-accent/50 transition-colors">
+          View work
         </a>
       </div>
 
-      <!-- Stats -->
       <Stats />
     </div>
   </div>

@@ -1,11 +1,15 @@
 export const SITE = {
-  title: "kooroot",
-  subtitle: "Blockchain Researcher & Engineer",
+  name: "Minjae Koo",
+  handle: "kooroot",
+  shortTitle: "Minjae Koo (kooroot)",
+  title: "Minjae Koo (kooroot) — AI, AppSec and Backend, Brisbane",
+  subtitle: "AI, AppSec and backend engineer",
   description:
-    "Blockchain engineer, 5 years. Ethereum L2, smart contract security, and node infrastructure. Mostly AI right now, still shipping blockchain.",
+    "Minjae (MJ) Koo, engineer in Brisbane. AI agents, application security, and blockchain backends. 62 projects over 5 years.",
   email: "alswo9085@gmail.com",
-  location: "Seoul, South Korea",
+  location: "Brisbane, QLD",
   url: "https://kooroot.dev",
+  resumeHref: "/resume",
 };
 
 export const SOCIALS = [
@@ -16,7 +20,7 @@ export const SOCIALS = [
     icon: "linkedin",
   },
   { name: "X", url: "https://x.com/k00r00t", icon: "twitter" },
-  { name: "Telegram", url: "https://t.me/kooroot", icon: "telegram" },
+  { name: "Telegram", url: "https://t.me/web3_laborer", icon: "telegram" },
   {
     name: "Linktree",
     url: "https://linktr.ee/kooroot",
@@ -26,9 +30,10 @@ export const SOCIALS = [
 
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
   { label: "Writing", href: "/writing" },
+  { label: "Resume", href: "/resume" },
 ] as const;
 
 export const CERTIFICATIONS = [

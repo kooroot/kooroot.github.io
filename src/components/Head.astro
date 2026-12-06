@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, image = '/images/banner.jpg' } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const pageTitle = title ? `${title} — ${SITE.shortTitle}` : SITE.title;
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 ---
 

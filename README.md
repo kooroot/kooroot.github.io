@@ -1,13 +1,8 @@
-# kooroot.github.io
+# kooroot.dev
 
-Blockchain Engineer Portfolio built with Astro + Tailwind CSS.
+Personal site of Minjae (MJ) Koo — AI, AppSec and backend engineer in Brisbane.
 
-## Tech Stack
-
-- [Astro](https://astro.build/) - Static Site Generator
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS
-- [Bun](https://bun.sh/) - JavaScript Runtime & Package Manager
-- [TypeScript](https://www.typescriptlang.org/)
+Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), packaged with [Bun](https://bun.sh/). Deployed to GitHub Pages at [kooroot.dev](https://kooroot.dev).
 
 ## Development
 
@@ -20,8 +15,9 @@ bun run dev
 
 ```bash
 bun run build
+bun run preview
 ```
 
 ## Deploy
 
-Automatically deployed to GitHub Pages via GitHub Actions on push to `master`.
+A push to `master` triggers `.github/workflows/deploy.yml` and publishes to GitHub Pages. Do not push without an explicit OK — the site goes live immediately.
