@@ -7,8 +7,8 @@ interface Props {
   image?: string;
 }
 
-const { title, description = SITE.description, image = '/images/og-default.jpg' } = Astro.props;
-const pageTitle = title ? `${title} — ${SITE.shortTitle}` : SITE.title;
+const { title, description = SITE.description, image = '/images/banner.jpg' } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 ---
 
@@ -26,12 +26,11 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 <link rel="canonical" href={canonicalURL} />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-<!-- JSON-LD Person -->
+<!-- JSON-LD Person. Visible titles stay "kooroot"; this block must not reintroduce a legal name. -->
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Minjae Koo",
-  "alternateName": ["kooroot", "MJ Koo"],
+  "name": "kooroot",
   "url": SITE.url,
   "email": SITE.email,
   "address": {

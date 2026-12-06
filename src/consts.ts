@@ -1,16 +1,13 @@
 export const SITE = {
-  name: "Minjae Koo",
-  handle: "kooroot",
-  shortTitle: "Minjae Koo (kooroot)",
-  title: "Minjae Koo (kooroot) — AI, AppSec and Backend, Brisbane",
-  subtitle: "AI, AppSec and backend engineer",
+  title: "kooroot",
+  subtitle: "Blockchain Researcher & Engineer",
   description:
-    "Minjae (MJ) Koo, engineer in Brisbane. AI agents, application security, and blockchain backends. 62 projects over 5 years.",
+    "Blockchain engineer, 5 years. Ethereum L2, smart contract security, and node infrastructure. Mostly AI right now, still shipping blockchain.",
   email: "alswo9085@gmail.com",
   location: "Brisbane, QLD",
   url: "https://kooroot.dev",
   resumeHref: "/resume",
-  resumePdf: "/Minjae_Koo_Resume.pdf",
+  resumePdf: "/kooroot-resume.pdf",
 };
 
 export const SOCIALS = [
@@ -31,10 +28,9 @@ export const SOCIALS = [
 
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
   { label: "Writing", href: "/writing" },
-  { label: "Resume", href: "/resume" },
 ] as const;
 
 export const CERTIFICATIONS = [

@@ -52,12 +52,33 @@ function initScrollAnimations() {
   });
 }
 
+// Typing animation (homepage only)
+function initTypingAnimation() {
+  const el = document.getElementById('typing-text');
+  if (!el) return;
+
+  const text = "Hi, I'm KOOROOT";
+  let i = 0;
+
+  // An arrow function declared after the null guard keeps `el` narrowed; a hoisted
+  // `function type()` could be called before the guard, so TS widens it back.
+  const type = () => {
+    if (i < text.length) {
+      el.textContent = text.slice(0, i + 1);
+      i++;
+      setTimeout(type, 80);
+    }
+  };
+
+  type();
+}
 
 // Initialize all
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initHeaderScroll();
   initScrollAnimations();
+  initTypingAnimation();
 });
 
 // Re-init on Astro page transitions (if using View Transitions)
@@ -65,4 +86,5 @@ document.addEventListener('astro:after-swap', () => {
   initMobileMenu();
   initHeaderScroll();
   initScrollAnimations();
+  initTypingAnimation();
 });

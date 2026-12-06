@@ -14,7 +14,6 @@
 
   body {
     @apply bg-primary text-text-primary antialiased;
-    text-wrap: pretty;
   }
 
   ::selection {
@@ -116,7 +115,7 @@
   }
 
   .prose a {
-    @apply text-accent underline underline-offset-2;
+    @apply text-accent hover:underline;
   }
 
   .prose code {
@@ -145,10 +144,6 @@
 
   .prose blockquote {
     @apply border-l-4 border-accent pl-4 italic text-text-muted my-4;
-  }
-
-  .prose-case-study h2 {
-    @apply text-xl font-semibold text-text-primary mt-10 mb-3 pb-2 border-b border-border;
   }
 }
 
