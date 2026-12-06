@@ -10,6 +10,7 @@ export const SITE = {
   location: "Brisbane, QLD",
   url: "https://kooroot.dev",
   resumeHref: "/resume",
+  resumePdf: "/Minjae_Koo_Resume.pdf",
 };
 
 export const SOCIALS = [
