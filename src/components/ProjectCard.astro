@@ -9,17 +9,18 @@ interface Props {
   tech_stack: string[];
   github?: string;
   dune?: string;
-  repo_private?: boolean;
+  live?: string;
+  named_private?: boolean;
   category: string;
 }
 
-const { title, description, href, tech_stack, github, dune, repo_private, category } = Astro.props;
+const { title, description, href, tech_stack, github, dune, live, named_private, category } = Astro.props;
 ---
 
 <a
   href={href}
   class:list={[
-    'group block bg-card border border-border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl',
+    'group block bg-card border border-border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     styleFor(category).cardHover,
   ]}
 >
@@ -36,20 +37,23 @@ const { title, description, href, tech_stack, github, dune, repo_private, catego
       </span>
     ))}
   </div>
-  {(github || dune || repo_private) && (
-    <div class="flex items-center gap-3 text-text-muted text-xs">
+  {(github || dune || live || named_private) && (
+    <div class="flex flex-wrap items-center gap-3 text-text-muted text-xs">
       {github && (
         <div class="flex items-center gap-1.5">
           <span set:html={icons.github} />
           <span>GitHub</span>
         </div>
       )}
-      <!-- Deliberately not a link and deliberately not styled like one: the point
-           is to account for the missing repo, not to invite a click that 404s. -->
-      {repo_private && !github && (
+      {live && (
+        <div class="flex items-center gap-1.5">
+          <span>Live</span>
+        </div>
+      )}
+      {named_private && !github && (
         <div class="flex items-center gap-1.5">
           <span set:html={icons.lock} />
-          <span>Private repo</span>
+          <span>Named publicly, source not public</span>
         </div>
       )}
       {dune && (

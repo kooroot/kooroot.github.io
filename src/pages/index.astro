@@ -2,49 +2,35 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import TrackFilter from '../components/TrackFilter.astro';
 import { getCollection } from 'astro:content';
 import { icons } from '../components/icons/index';
-
-/**
- * The three front-page slots, named and ordered.
- *
- * Two attempts at deriving them both failed the same way. Sorting all of them
- * by date handed the page to whatever shipped last — two of three slots went to
- * game projects, 2 of 59 entries. Narrowing to the relevant categories held up
- * only until three hackathon projects landed on one date, at which point an
- * arbitrary tiebreak among equals picked the front page again.
- *
- * A portfolio's best three are a judgement, not a query. These cover EVM agent
- * payments, a Solana program settling on cryptographic proof, and Rust systems
- * work — one axis each, no overlap.
- */
-const FEATURED_SLUGS = ['mapae', 'proofmarket', 'nerve'] as const;
+import { homeFeatured, isNamedPrivate } from '../lib/projects';
+import { SITE } from '../consts';
 
 const allProjects = await getCollection('projects');
-const byId = new Map(allProjects.map((p) => [p.id, p]));
-
-// Loudly, at build time: a renamed or deleted file must not silently shrink the
-// front page to two cards.
-const featuredProjects = FEATURED_SLUGS.map((slug) => {
-  const project = byId.get(slug);
-  if (!project) throw new Error(`Featured project "${slug}" has no entry in src/content/projects/`);
-  return project;
-});
+const featuredProjects = homeFeatured(allProjects);
 ---
 
 <BaseLayout>
   <Hero />
 
+  <!-- Tracks -->
+  <section class="max-w-6xl mx-auto px-6 pt-8">
+    <h2 class="text-sm font-medium text-text-muted mb-3">Work by track</h2>
+    <TrackFilter interactive={false} />
+  </section>
+
   <!-- Featured Projects -->
   <section class="max-w-6xl mx-auto px-6 py-20">
     <div class="flex items-center justify-between mb-8">
       <h2 class="text-2xl md:text-3xl font-bold text-text-primary">Featured Projects</h2>
-      <a href="/projects" class="text-accent text-sm hover:underline flex items-center gap-1">
+      <a href="/projects" class="text-accent text-sm hover:underline flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded">
         View all
         <span set:html={icons.arrow} />
       </a>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-children">
       {featuredProjects.map((project) => (
         <ProjectCard
           title={project.data.title}
@@ -53,7 +39,8 @@ const featuredProjects = FEATURED_SLUGS.map((slug) => {
           tech_stack={project.data.tech_stack}
           github={project.data.github}
           dune={project.data.dune}
-          repo_private={project.data.repo_private}
+          live={project.data.live}
+          named_private={isNamedPrivate(project)}
           category={project.data.category}
         />
       ))}
@@ -69,20 +56,15 @@ const featuredProjects = FEATURED_SLUGS.map((slug) => {
         I build agent systems, and I validate security findings myself, inside authorised scope.
       </p>
       <div class="flex flex-wrap gap-4">
-        <a href="/resume" class="px-5 py-2.5 bg-accent-strong text-white rounded-lg text-sm font-medium hover:bg-[#1d4ed8] transition-colors flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
+        <a href={SITE.resumeHref} class="px-5 py-2.5 bg-accent-strong text-white rounded-lg text-sm font-medium hover:bg-[#1d4ed8] transition-colors flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
           Download resume
           <span set:html={icons.arrow} aria-hidden="true" />
         </a>
-        <a href="/about" class="px-5 py-2.5 bg-card border border-border text-text-primary rounded-lg text-sm font-medium hover:border-accent/50 transition-colors flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
+        <a href={`mailto:${SITE.email}`} class="px-5 py-2.5 bg-card border border-border text-text-primary rounded-lg text-sm font-medium hover:border-accent/50 transition-colors">
+          {SITE.email}
+        </a>
+        <a href="/about" class="px-5 py-2.5 bg-card border border-border text-text-primary rounded-lg text-sm font-medium hover:border-accent/50 transition-colors">
           About
-        </a>
-        <a href="https://github.com/kooroot" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-card border border-border text-text-primary rounded-lg text-sm font-medium hover:border-accent/50 transition-colors flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
-          <span set:html={icons.github} aria-hidden="true" />
-          GitHub
-        </a>
-        <a href="https://x.com/k00r00t" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-card border border-border text-text-primary rounded-lg text-sm font-medium hover:border-accent/50 transition-colors flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
-          <span set:html={icons.twitter} aria-hidden="true" />
-          @k00r00t
         </a>
       </div>
     </div>

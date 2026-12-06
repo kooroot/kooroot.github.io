@@ -145,6 +145,10 @@
   .prose blockquote {
     @apply border-l-4 border-accent pl-4 italic text-text-muted my-4;
   }
+
+  .prose-case-study h2 {
+    @apply text-xl font-semibold text-text-primary mt-10 mb-3 pb-2 border-b border-border;
+  }
 }
 
 @layer utilities {

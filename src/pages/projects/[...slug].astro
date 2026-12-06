@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
+import { isNamedPrivate } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -23,7 +24,9 @@ const { Content } = await render(project);
   date={project.data.date}
   github={project.data.github}
   dune={project.data.dune}
-  repo_private={project.data.repo_private}
+  live={project.data.live}
+  named_private={isNamedPrivate(project)}
+  caseStudy={project.data.caseStudy}
 >
   <Content />
 </PostLayout>

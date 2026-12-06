@@ -1,0 +1,82 @@
+---
+import { TRACKS, TRACK_LABELS, type Track } from '../lib/projects';
+
+interface Props {
+  active?: Track | null;
+  /** When false, chips are plain links (home). When true, they also filter this page. */
+  interactive?: boolean;
+}
+
+const { active = null, interactive = true } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-2" data-track-filter>
+  <a
+    href="/projects"
+    data-track-value=""
+    class:list={[
+      'px-3 py-1.5 rounded-full text-sm font-medium border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+      !active
+        ? 'text-text-primary border-accent/60'
+        : 'text-text-secondary border-border hover:border-accent/50 hover:text-text-primary',
+    ]}
+    aria-current={!active ? 'page' : undefined}
+  >
+    All
+  </a>
+  {TRACKS.map((track) => (
+    <a
+      href={`/projects?track=${track}`}
+      data-track-value={track}
+      class:list={[
+        'px-3 py-1.5 rounded-full text-sm font-medium border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        active === track
+          ? 'text-text-primary border-accent/60'
+          : 'text-text-secondary border-border hover:border-accent/50 hover:text-text-primary',
+      ]}
+      aria-current={active === track ? 'page' : undefined}
+    >
+      {TRACK_LABELS[track]}
+    </a>
+  ))}
+</div>
+
+{interactive && (
+<script is:inline>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var track = params.get('track') || '';
+    var allowed = { ai: 1, appsec: 1, web3: 1, backend: 1 };
+    if (track && !allowed[track]) track = '';
+
+    document.querySelectorAll('[data-track-filter] a').forEach(function (link) {
+      var value = link.getAttribute('data-track-value') || '';
+      var on = value === track;
+      link.setAttribute('aria-current', on ? 'page' : 'false');
+      if (on) {
+        link.classList.add('text-text-primary', 'border-accent/60');
+        link.classList.remove('text-text-secondary', 'border-border');
+      } else {
+        link.classList.remove('text-text-primary', 'border-accent/60');
+        link.classList.add('text-text-secondary', 'border-border');
+      }
+    });
+
+    var visibleMore = 0;
+    document.querySelectorAll('[data-track-item]').forEach(function (item) {
+      var tracks = (item.getAttribute('data-tracks') || '').split(/\s+/).filter(Boolean);
+      var show = !track || tracks.indexOf(track) !== -1;
+      item.hidden = !show;
+      if (show && item.getAttribute('data-bucket') === 'more') visibleMore += 1;
+    });
+
+    document.querySelectorAll('[data-more-section]').forEach(function (section) {
+      section.hidden = !!track && visibleMore === 0;
+    });
+    document.querySelectorAll('[data-featured-section]').forEach(function (section) {
+      var any = section.querySelector('[data-track-item]:not([hidden])');
+      section.hidden = !any;
+    });
+  })();
+</script>
+)}
