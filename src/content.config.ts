@@ -22,16 +22,33 @@ const projects = defineCollection({
     tech_stack: z.array(z.string()).default([]),
     github: z.string().url().optional(),
     dune: z.string().url().optional(),
+    // Public live URL (a product or docs site). Omitted when there isn't one.
+    live: z.string().url().optional(),
+    // Recruiter tracks. Empty means the project is not in a track filter;
+    // it still appears under More / All. Do not invent a track for a project
+    // the content plan did not name.
+    track: z.array(z.enum(["ai", "appsec", "web3", "backend"])).default([]),
+    featured: z.boolean().default(false),
+    // Meaningful only when featured is true. Home uses 1–4; /projects featured
+    // row uses 1–6. Zero means "not ordered".
+    featuredOrder: z.number().int().min(0).default(0),
+    // public: source may be linked. named-private: the work may be named, but
+    // there is no public repository URL and no GitHub button.
+    visibility: z.enum(["public", "named-private"]).default("public"),
+    // Detail pages for flagship work use the Problem / Role / Results / Links
+    // case-study layout rather than the default project layout.
+    caseStudy: z.boolean().default(false),
     // The repository exists but is not publicly readable — a company org repo,
-    // or one holding credentials or unreleased work. Rendered as a "Private
-    // repo" marker instead of a link.
+    // or one holding credentials or unreleased work. Prefer `visibility:
+    // named-private`. Kept so existing frontmatter keeps building; renderers
+    // treat either signal as named-private.
     //
     // This field exists because the alternative was worse. Nine entries carried
     // a `github:` URL that returned 404 to anyone not signed in; the author,
     // being authenticated, saw all nine resolve. On a site whose whole claim is
     // that its claims survive a click, a dead link does more damage than no
-    // link — it reads as a fabricated citation. Saying "private" states the
-    // actual situation and stops inviting the click.
+    // link — it reads as a fabricated citation. Saying the source is not public
+    // states the actual situation and stops inviting the click.
     repo_private: z.boolean().default(false),
     date: z.coerce.date(),
   }),

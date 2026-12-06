@@ -4,6 +4,10 @@ description: "One-line description"
 image: /images/pic01.jpg
 category: Blockchain Research
 show_tile: false
+track: []
+featured: false
+featuredOrder: 0
+visibility: public
 tech_stack: ["SQL", "Dune Analytics", "Python"]
 github: https://github.com/kooroot/repo-name
 dune: https://dune.com/dashboard-url
