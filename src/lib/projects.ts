@@ -54,5 +54,7 @@ export const trackedProjects = (all: Project[], track: Track): Project[] =>
     return byDateDesc(a, b);
   });
 
-export const moreProjects = (all: Project[]): Project[] =>
-  all.filter((p) => p.data.show_tile && !isFeatured(p)).sort(byDateDesc);
+export const moreProjects = (all: Project[]): Project[] => {
+  const featuredIds = new Set(projectsFeatured(all).map((p) => p.id));
+  return all.filter((p) => p.data.show_tile && !featuredIds.has(p.id)).sort(byDateDesc);
+};

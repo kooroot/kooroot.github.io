@@ -51,6 +51,14 @@ const projects = defineCollection({
     // states the actual situation and stops inviting the click.
     repo_private: z.boolean().default(false),
     date: z.coerce.date(),
+  }).superRefine((value, ctx) => {
+    if (value.visibility === "named-private" && value.github) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "named-private projects must not set a github URL",
+        path: ["github"],
+      });
+    }
   }),
 });
 

@@ -39,7 +39,7 @@ const { title, description, href, tech_stack, github, dune, live, named_private,
   </div>
   {(github || dune || live || named_private) && (
     <div class="flex flex-wrap items-center gap-3 text-text-muted text-xs">
-      {github && (
+      {github && !named_private && (
         <div class="flex items-center gap-1.5">
           <span set:html={icons.github} />
           <span>GitHub</span>

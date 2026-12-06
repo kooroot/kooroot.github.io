@@ -39,7 +39,7 @@ const { title, description, image, category, tech_stack, date, github, dune, liv
         <time datetime={date.toISOString()}>
           {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
-        {github && (
+        {github && !named_private && (
           <a href={github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0F0F15] border border-border text-text-primary rounded-md text-xs font-medium hover:border-accent/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <span set:html={icons.github} />
             GitHub
