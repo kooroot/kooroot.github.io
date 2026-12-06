@@ -5,6 +5,8 @@ description_ko: AI를 위한 영속 메모리 MCP 서버 — 엔티티 직접 �
 image: /images/ai-robot.jpg
 category: AI Engineering
 show_tile: true
+track: [ai]
+featured: false
 tech_stack: ["TypeScript", "MCP", "SQLite", "FTS5", "Bun", "Node.js"]
 github: https://github.com/kooroot/Engram
 date: 2026-04-20

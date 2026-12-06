@@ -4,6 +4,7 @@ description: Picking between Optimistic and ZK rollups for a deployment
 image: /images/ethereum-layer2.jpg
 category: Blockchain Research
 show_tile: true
+track: [web3]
 tech_stack: ["Ethereum", "OP Stack", "Optimism", "Arbitrum", "Dune", "L2Beat"]
 date: 2024-03-20
 ---

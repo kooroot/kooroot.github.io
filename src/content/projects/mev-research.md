@@ -4,6 +4,7 @@ description: Maximal Extractable Value research with Flashbots bundle submission
 image: /images/code-screen.jpg
 category: Blockchain Research
 show_tile: true
+visibility: named-private
 tech_stack: ["Ethereum", "Flashbots", "MEV", "JavaScript", "Solidity"]
 repo_private: true
 date: 2024-11-20

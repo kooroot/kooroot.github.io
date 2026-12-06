@@ -4,6 +4,8 @@ description: Solana prediction market settled by a Merkle-proof CPI into the TxL
 image: /images/prediction-market.jpg
 category: Blockchain Development
 show_tile: true
+track: [web3]
+featured: false
 tech_stack: ["Rust", "Anchor", "Solana", "SPL Token", "TypeScript", "Next.js", "solana-bankrun", "Bun", "Merkle proofs"]
 github: https://github.com/kooroot/proofmarket
 date: 2026-07-09

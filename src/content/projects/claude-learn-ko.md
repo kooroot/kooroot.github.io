@@ -4,6 +4,7 @@ description: Korean translation web app for Anthropic Academy — 13 courses, 38
 image: /images/dev-workspace.jpg
 category: AI Engineering
 show_tile: true
+track: [ai]
 tech_stack: ["TanStack Start", "React", "Vite", "Tailwind CSS", "MDX", "Claude API"]
 github: https://github.com/kooroot/claude-learn-ko
 date: 2026-03-09

@@ -4,6 +4,7 @@ description: ERC-4337 Account Abstraction research and smart wallet implementati
 image: /images/circuit-board.jpg
 category: Blockchain Research
 show_tile: true
+visibility: named-private
 tech_stack: ["Solidity", "ERC-4337", "TypeScript", "Next.js", "Wagmi"]
 repo_private: true
 date: 2025-02-10

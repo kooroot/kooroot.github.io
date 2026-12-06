@@ -4,6 +4,7 @@ description: Autonomous LLM agents play social deduction while spectators bet on
 image: /images/ai-robot.jpg
 category: Blockchain Development
 show_tile: true
+track: [web3, ai]
 tech_stack: ["Solidity", "Foundry", "UUPS Proxy", "Monad", "TypeScript", "React 19", "wagmi", "Claude API", "Gemini 2.0 Flash", "WebSocket", "Turborepo"]
 github: https://github.com/kooroot/Prescio
 date: 2026-02-06

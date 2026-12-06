@@ -4,6 +4,7 @@ description: Arbitrage scanner across Polymarket, Predict.fun and Kalshi, with a
 image: /images/code-matrix.jpg
 category: Blockchain Development
 show_tile: true
+track: [ai, backend]
 tech_stack: ["TypeScript", "TanStack Start", "Bun", "Cloudflare Workers", "Polymarket", "Predict.fun", "Kalshi", "Telegram"]
 github: https://github.com/kooroot/prediction-terminal
 date: 2026-01-21

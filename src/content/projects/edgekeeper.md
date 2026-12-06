@@ -4,6 +4,7 @@ description: Operator cockpit for automated trading agents — every tick emits 
 image: /images/trading-chart.jpg
 category: Blockchain Development
 show_tile: true
+track: [backend]
 tech_stack: ["TypeScript", "Next.js", "Solana", "Anchor", "Zod", "Vitest", "SSE", "Bun"]
 github: https://github.com/kooroot/Edgekeeper
 date: 2026-07-09

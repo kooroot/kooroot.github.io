@@ -1,9 +1,10 @@
 ---
 title: Polymarket Scanner
-description: Large-trade & Volatility Monitor with Telegram Alerts
+description: "Large-trade & Volatility Monitor with Telegram Alerts"
 image: /images/prediction-market.jpg
 category: Blockchain Development
 show_tile: true
+visibility: named-private
 tech_stack: ["TypeScript", "Bun", "Telegram Bot", "Polymarket"]
 repo_private: true
 date: 2025-11-19

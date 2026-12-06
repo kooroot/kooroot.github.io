@@ -1,9 +1,10 @@
 ---
 title: Dune Analytics Dashboard
-description: On-chain Token & Protocol Analytics
+description: "On-chain Token & Protocol Analytics"
 image: /images/dune.png
 category: Blockchain Research
 show_tile: true
+track: [web3]
 tech_stack: ["SQL", "Dune Analytics", "Python", "DeFi"]
 github: https://github.com/kooroot
 dune: https://dune.com/tokamak-network/tokamak-network-tokenomics-dashboard

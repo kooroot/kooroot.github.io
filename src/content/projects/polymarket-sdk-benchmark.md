@@ -4,6 +4,7 @@ description: Cross-language performance benchmark of Polymarket CLOB SDKs
 image: /images/data-analytics.jpg
 category: Blockchain Research
 show_tile: true
+visibility: named-private
 tech_stack: ["Python", "TypeScript", "Rust", "Polymarket", "Benchmark"]
 repo_private: true
 date: 2026-01-15

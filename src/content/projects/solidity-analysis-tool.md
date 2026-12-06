@@ -4,6 +4,7 @@ description: "Custom Slither fork with extended vulnerability detectors, Echidna
 image: /images/security-lock.jpg
 category: Blockchain Development
 show_tile: true
+track: [web3, appsec]
 tech_stack: ["Python", "Solidity", "Slither", "Echidna", "FastText", "ML"]
 github: https://github.com/kooroot/Join_Project_v2
 date: 2023-06-23

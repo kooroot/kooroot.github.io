@@ -1,9 +1,10 @@
 ---
 title: Optimistic Rollup Analytics
-description: Data Collection & Analysis for Optimistic Rollup Resource Optimization
+description: "Data Collection & Analysis for Optimistic Rollup Resource Optimization"
 image: /images/blockchain-research.jpg
 category: Blockchain Research
 show_tile: true
+track: [web3]
 tech_stack: ["Python", "Alchemy API", "Data Analysis"]
 github: https://github.com/kooroot/Optimistic-Rollup-Data-Collector
 date: 2023-12-08

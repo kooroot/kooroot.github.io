@@ -4,6 +4,7 @@ description: "Trader analytics for Polymarket that reports its own data quality 
 image: /images/data-analytics.jpg
 category: Blockchain Development
 show_tile: true
+track: [ai, backend]
 tech_stack: ["TypeScript", "React 19", "Bun", "TanStack", "Recharts", "Zod", "Vitest"]
 github: https://github.com/kooroot/polymarket-analyzer
 date: 2026-05-18

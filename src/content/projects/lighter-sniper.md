@@ -4,6 +4,7 @@ description: High-speed Token Sniping Bot for Lighter DEX
 image: /images/trading-chart.jpg
 category: Blockchain Development
 show_tile: true
+visibility: named-private
 tech_stack: ["TypeScript", "Python", "Bun", "WebSocket"]
 repo_private: true
 date: 2025-12-17

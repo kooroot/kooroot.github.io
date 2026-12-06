@@ -4,6 +4,7 @@ description: Cryptocurrency Top Holder Monitoring Dashboard
 image: /images/data-analytics.jpg
 category: Blockchain Development
 show_tile: true
+visibility: named-private
 tech_stack: ["Next.js", "FastAPI", "Python", "TypeScript"]
 repo_private: true
 date: 2025-11-18

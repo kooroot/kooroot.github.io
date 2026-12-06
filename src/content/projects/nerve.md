@@ -1,10 +1,14 @@
 ---
 title: Nerve
-description: Reflexive AI orchestration CLI that routes coding tasks through a lead/reviewer agent loop with hash-checked patches
+description: A Rust CLI that routes coding tasks through a lead/reviewer loop, applies hash-checked patches, and jails the agent per OS — v1.0.0, 608 tests.
 description_ko: 코딩 작업을 리드/리뷰어 에이전트 루프로 흘려보내고 해시로 검증된 패치를 내놓는 AI 오케스트레이션 CLI
 image: /images/code-matrix.jpg
 category: AI Engineering
 show_tile: true
+track: [ai, appsec]
+featured: true
+featuredOrder: 4
+visibility: public
 tech_stack: ["Rust", "Cargo Workspace", "Claude Code", "Codex", "Tokio"]
 github: https://github.com/kooroot/Nerve
 date: 2026-05-06

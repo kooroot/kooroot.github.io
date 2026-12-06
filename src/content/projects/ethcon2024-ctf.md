@@ -4,6 +4,8 @@ description: Designed and hosted blockchain security CTF challenges at EthCon Ko
 image: /images/security-lock.jpg
 category: Blockchain Development
 show_tile: true
+visibility: named-private
+track: [web3, appsec]
 tech_stack: ["Python", "Solidity", "Security", "CTFd", "Smart Contract"]
 repo_private: true
 date: 2024-09-15
