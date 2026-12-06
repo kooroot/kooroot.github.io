@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const namedPrivate = isNamedPrivate(project);
 ---
 
 <PostLayout
@@ -22,11 +23,9 @@ const { Content } = await render(project);
   category={project.data.category}
   tech_stack={project.data.tech_stack}
   date={project.data.date}
-  github={project.data.github}
+  github={namedPrivate ? undefined : project.data.github}
   dune={project.data.dune}
-  live={project.data.live}
-  named_private={isNamedPrivate(project)}
-  caseStudy={project.data.caseStudy}
+  repo_private={namedPrivate || project.data.repo_private}
 >
   <Content />
 </PostLayout>

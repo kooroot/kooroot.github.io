@@ -12,12 +12,10 @@ interface Props {
   date: Date;
   github?: string;
   dune?: string;
-  live?: string;
-  named_private?: boolean;
-  caseStudy?: boolean;
+  repo_private?: boolean;
 }
 
-const { title, description, image, category, tech_stack, date, github, dune, live, named_private, caseStudy } = Astro.props;
+const { title, description, image, category, tech_stack, date, github, dune, repo_private } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} image={image}>
@@ -39,23 +37,18 @@ const { title, description, image, category, tech_stack, date, github, dune, liv
         <time datetime={date.toISOString()}>
           {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
-        {github && !named_private && (
-          <a href={github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0F0F15] border border-border text-text-primary rounded-md text-xs font-medium hover:border-accent/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        {github && (
+          <a href={github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0F0F15] border border-border text-text-primary rounded-md text-xs font-medium hover:border-accent/50 transition-colors">
             <span set:html={icons.github} />
             GitHub
           </a>
         )}
-        {live && (
-          <a href={live} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0F0F15] border border-border text-text-primary rounded-md text-xs font-medium hover:border-accent/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            Live
-          </a>
-        )}
         <!-- A span, not an anchor: nothing to navigate to, so nothing should look
              clickable. Recessive tokens keep it as a footnote rather than a claim. -->
-        {named_private && !github && (
+        {repo_private && !github && (
           <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary border border-dashed border-border text-text-muted rounded-md text-xs font-medium">
             <span set:html={icons.lock} />
-            Named publicly, source not public
+            Private repo
           </span>
         )}
         {dune && (
@@ -77,7 +70,7 @@ const { title, description, image, category, tech_stack, date, github, dune, liv
     </div>
 
     <!-- Content -->
-    <div class:list={['prose max-w-none mb-16', caseStudy && 'prose-case-study']}>
+    <div class="prose max-w-none mb-16">
       <slot />
     </div>
 
